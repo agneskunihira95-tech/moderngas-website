@@ -1,0 +1,31 @@
+/* Modern Gas Refill Tracker – front-end forms. Uses theme colours if available. */
+.mgrt-box { --mgrt-accent: var(--mg-flame, #f26b1d); --mgrt-ink: var(--mg-navy, #0a2540); max-width: 760px; margin: 0 auto; }
+.mgrt-form label { display: block; font-weight: 600; font-size: 14px; color: var(--mgrt-ink); margin-bottom: 6px; }
+.mgrt-form input, .mgrt-form select, .mgrt-form textarea {
+	width: 100%; padding: 12px 14px; border: 1px solid #d5dce6; border-radius: 10px; font-size: 15px; background: #fff;
+}
+.mgrt-form input:focus, .mgrt-form select:focus, .mgrt-form textarea:focus { outline: none; border-color: var(--mgrt-accent); box-shadow: 0 0 0 3px rgba(242,107,29,.15); }
+.mgrt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 20px; }
+.mgrt-full { grid-column: 1 / -1; }
+.mgrt-small { font-size: 13px; color: #5b6778; }
+.mgrt-hp { position: absolute !important; left: -9999px; }
+.mgrt-form button { border: 0; cursor: pointer; }
+.mgrt-alert { padding: 14px 18px; border-radius: 10px; margin-bottom: 20px; }
+.mgrt-alert ul { margin: 0; padding-left: 18px; }
+.mgrt-alert--ok { background: #e8f7ee; border: 1px solid #9bd8b3; color: #145c33; }
+.mgrt-alert--err { background: #fdecec; border: 1px solid #f2a9a9; color: #8a1c1c; }
+.mgrt-track { display: grid; grid-template-columns: 1fr 1fr auto; gap: 16px; align-items: end; }
+.mgrt-result { background: #f5f8fc; border-radius: 14px; padding: 24px; margin-top: 12px; }
+.mgrt-result h3 { margin-top: 0; color: var(--mgrt-ink); }
+.mgrt-steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 0; margin: 16px 0 0; counter-reset: s; }
+.mgrt-steps li { counter-increment: s; text-align: center; font-size: 13px; color: #8a96a6; position: relative; padding-top: 40px; }
+.mgrt-steps li::before {
+	content: counter(s); position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+	width: 32px; height: 32px; border-radius: 999px; background: #dde4ee; color: #5b6778; display: grid; place-items: center; font-weight: 700;
+}
+.mgrt-steps li.is-done { color: var(--mgrt-ink); font-weight: 600; }
+.mgrt-steps li.is-done::before { background: var(--mgrt-accent); color: #fff; content: "✓"; }
+@media (max-width: 600px) {
+	.mgrt-grid, .mgrt-track { grid-template-columns: 1fr; }
+	.mgrt-steps { grid-template-columns: 1fr 1fr; row-gap: 16px; }
+}

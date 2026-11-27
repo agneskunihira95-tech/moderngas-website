@@ -1,0 +1,14 @@
+.mgrt .search-box { margin: 8px 0 12px; }
+.mgrt-table td { vertical-align: top; }
+.mgrt-inline { margin-top: 6px; }
+.mgrt-inline select { font-size: 12px; min-height: 26px; }
+.mgrt-card { background: #fff; border: 1px solid #dcdcde; border-radius: 8px; padding: 16px 20px; max-width: 760px; }
+.mgrt-cols { display: grid; grid-template-columns: 320px 1fr; gap: 20px; align-items: start; }
+.mgrt-del { color: #b32d2e; }
+.mgrt-badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; background: #f0f0f1; }
+.mgrt-badge--pending { background: #fcf0e6; color: #a04a0b; }
+.mgrt-badge--confirmed { background: #e6f0fc; color: #0e4d92; }
+.mgrt-badge--out_for_delivery { background: #efe8fb; color: #5b2bab; }
+.mgrt-badge--delivered { background: #e5f5ec; color: #1a6b3c; }
+.mgrt-badge--cancelled { background: #fbe9e9; color: #8a1c1c; }
+@media (max-width: 960px) { .mgrt-cols { grid-template-columns: 1fr; } }
